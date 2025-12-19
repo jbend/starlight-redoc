@@ -1,11 +1,11 @@
 ---
-import starlightTemplateConfig from "virtual:starlight-plugin-template-config";
+import starlightRedocConfig from "virtual:starlight-redoc-config";
 
-const templateParameter = starlightTemplateConfig.templateParameter;
+const redocParameter = starlightRedocConfig.redocParameter;
 ---
 
 <div class="accent-section">
-  <h1>{templateParameter}</h1>
+  <h1>{redocParameter}</h1>
   <slot />
 </div>
 

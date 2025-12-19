@@ -3,7 +3,7 @@ title: Demo
 description: Demo AccentSection
 ---
 
-import AccentSection from "starlight-plugin-template/components/AccentSection.astro";
+import AccentSection from "starlight-redoc/components/AccentSection.astro";
 
 _What trivial component do you make to demo a plugin?_
 
@@ -20,7 +20,7 @@ The plugin configuration is passed to the component via the `templateParameter` 
 ```json title="astro.config.mjs"
   ...
   plugins: [
-    starlightPluginTemplate({
+    starlightRedoc({
       templateParameter: "Hello, Starlight!",
     }),
   ],
@@ -28,7 +28,7 @@ The plugin configuration is passed to the component via the `templateParameter` 
 ```
 
 ```mdx
-import AccentSection from "starlight-plugin-template/components/AccentSection.astro";
+import AccentSection from "starlight-redoc/components/AccentSection.astro";
 
 <AccentSection>
   <p>This is a demo of the AccentSection component.</p>

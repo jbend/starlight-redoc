@@ -1,21 +1,21 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { StarlightPlugin } from "@astrojs/starlight/types";
-import type { StarlightTemplateConfig } from "./libs/config";
-import { StarlightTemplateConfigSchema } from "./libs/config";
-import { vitePluginStarlightTemplate } from "./libs/vite";
+import type { StarlightRedocConfig } from "./libs/config";
+import { StarlightRedocConfigSchema } from "./libs/config";
+import { vitePluginStarlightRedoc } from "./libs/vite";
 
 // Get the directory of this file
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-export type { StarlightTemplateConfig } from "./libs/config";
+export type { StarlightRedocConfig } from "./libs/config";
 
-export default function starlightTemplatePlugin(
-	userConfig?: StarlightTemplateConfig,
+export default function starlightRedocPlugin(
+	userConfig?: StarlightRedocConfig,
 ): StarlightPlugin {
-	const starlightTemplateConfig =
-		StarlightTemplateConfigSchema.safeParse(userConfig);
+	const starlightRedocConfig =
+		StarlightRedocConfigSchema.safeParse(userConfig);
 
 	// Get absolute path to the component
 	const accentSectionPath = join(
@@ -33,16 +33,15 @@ export default function starlightTemplatePlugin(
 				addIntegration,
 				config: starlightConfig,
 			}) => {
-				const parsedSuccess = starlightTemplateConfig.success;
+				const parsedSuccess = starlightRedocConfig.success;
 				if (!parsedSuccess) {
-					logger.error(`${starlightTemplateConfig.error.message}`);
+					logger.error(`${starlightRedocConfig.error.message}`);
 					return;
 				}
 
-				const templateParameter =
-					starlightTemplateConfig.data?.templateParameter;
+				const redocParameter = starlightRedocConfig.data?.redocParameter;
 
-				logger.info(`Reading template parameter: ${templateParameter}`);
+				logger.info(`Reading redoc parameter: ${redocParameter}`);
 
 				updateConfig({
 					components: {
@@ -52,13 +51,13 @@ export default function starlightTemplatePlugin(
 				});
 
 				addIntegration({
-					name: "starlight-template-integration",
+					name: "starlight-redoc-integration",
 					hooks: {
 						"astro:config:setup": ({ updateConfig }) => {
 							updateConfig({
 								vite: {
 									plugins: [
-										vitePluginStarlightTemplate(starlightTemplateConfig.data),
+										vitePluginStarlightRedoc(starlightRedocConfig.data),
 									],
 								},
 							});

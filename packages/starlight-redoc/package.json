@@ -1,6 +1,6 @@
 {
-	"name": "starlight-plugin-template",
-	"description": "Starlight plugin template for creating new Starlight plugins",
+	"name": "starlight-redoc",
+	"description": "Starlight plugin for rendering Redoc documentation",
 	"version": "0.0.1",
 	"type": "module",
 	"main": "./dist/index.js",

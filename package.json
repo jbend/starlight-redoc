@@ -1,11 +1,11 @@
 {
-	"name": "starlight-plugin-template",
+	"name": "starlight-redoc-workspace",
 	"version": "0.0.1",
-	"description": "Starlight Plugin Template",
+	"description": "Starlight plugin for rendering Redoc documentation",
 	"main": "index.js",
 	"scripts": {
-		"dev": "pnpm --filter starlight-plugin-template-docs dev",
-		"build": "pnpm --filter starlight-plugin-template-docs build",
+		"dev": "pnpm --filter starlight-redoc-docs dev",
+		"build": "pnpm --filter starlight-redoc-docs build",
 		"test": "pnpm -r test",
 		"check": "astro check --root docs",
 		"lint": "biome check --write",

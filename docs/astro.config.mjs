@@ -3,25 +3,25 @@
 import mdx from "@astrojs/mdx";
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
-import starlightPluginTemplate from "starlight-plugin-template";
+import starlightRedoc from "starlight-redoc";
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://starlight-plugin-template.github.io",
-	base: "/starlight-plugin-template",
+	site: "https://starlight-redoc.github.io",
+	base: "/starlight-redoc",
 	integrations: [
 		starlight({
-			title: "Plugin Template",
+			title: "Redoc",
 			plugins: [
-				starlightPluginTemplate({
-					templateParameter: "Hello, Starlight!",
+				starlightRedoc({
+					redocParameter: "Hello, Redoc!",
 				}),
 			],
 			social: [
 				{
 					icon: "github",
 					label: "GitHub",
-					href: "https://github.com/jbend/starlight-plugin-template",
+					href: "https://github.com/jbend/starlight-redoc",
 				},
 			],
 			sidebar: [

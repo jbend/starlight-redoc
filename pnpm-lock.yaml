@@ -9,9 +9,15 @@ catalogs:
     '@astrojs/check':
       specifier: ^0.9.6
       version: 0.9.6
+    '@astrojs/starlight':
+      specifier: ^0.36.2
+      version: 0.36.3
     astro:
       specifier: 5.16.1
       version: 5.16.1
+    sharp:
+      specifier: ^0.34.5
+      version: 0.34.5
 
 importers:
 
@@ -50,11 +56,11 @@ importers:
       sharp:
         specifier: 'catalog:'
         version: 0.34.5
-      starlight-plugin-template:
+      starlight-redoc:
         specifier: workspace:*
-        version: link:../packages/starlight-plugin-template
+        version: link:../packages/starlight-redoc
 
-  packages/starlight-plugin-template:
+  packages/starlight-redoc:
     dependencies:
       '@astrojs/starlight':
         specifier: 'catalog:'
